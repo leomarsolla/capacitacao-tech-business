@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pato Explosivo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="scene">
+    <h1>Clique no pato 🦆</h1>
+
+    <div class="counter" id="counter" aria-live="polite"></div>
+
+    <button class="duck-wrap" id="duckWrap" aria-label="Clique para explodir o pato">
+      <span class="duck" id="duck">🦆</span>
+      <span class="explosion" id="explosion">💥</span>
+      <span class="particles" id="particles"></span>
+    </button>
+
+    <p class="hint" id="hint">O pato volta ao normal em 10 segundos</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
