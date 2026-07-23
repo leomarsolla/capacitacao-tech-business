@@ -2,13 +2,21 @@ const duckWrap = document.getElementById('duckWrap');
 const counter = document.getElementById('counter');
 const particles = document.getElementById('particles');
 const hint = document.getElementById('hint');
+const explosion = document.getElementById('explosion');
 
 const RESET_SECONDS = 10;
+const REVEAL_DELAY_MS = 1000;
 const PARTICLE_EMOJIS = ['🪶', '💥', '⭐'];
+const ANIMAL_EMOJIS = ['🐶', '🐱', '🐵', '🦊', '🐸', '🐼', '🦁', '🐷', '🐰', '🐨', '🐮', '🐯'];
 
 let countdownTimer = null;
 let resetTimer = null;
+let revealTimer = null;
 let isExploded = false;
+
+function randomAnimal() {
+  return ANIMAL_EMOJIS[Math.floor(Math.random() * ANIMAL_EMOJIS.length)];
+}
 
 function spawnParticles() {
   particles.innerHTML = '';
@@ -48,10 +56,15 @@ function startCountdown() {
 function explodeDuck() {
   if (isExploded) return;
   isExploded = true;
+  explosion.textContent = '💥';
   duckWrap.classList.add('exploded');
   hint.style.visibility = 'visible';
   spawnParticles();
   startCountdown();
+
+  revealTimer = setTimeout(() => {
+    explosion.textContent = randomAnimal();
+  }, REVEAL_DELAY_MS);
 
   resetTimer = setTimeout(() => {
     duckWrap.classList.remove('exploded');
